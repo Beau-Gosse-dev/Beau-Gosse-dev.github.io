@@ -2,7 +2,14 @@
 
 Cone models for sizing watch bands and bracelets. Original filenames are preserved.
 
-## Files
+## V2 oval sizer (5.25–8.75 in)
+
+- [Watch_Band_Sizer_5.25-8.75_v2.stl](Watch_Band_Sizer_5.25-8.75_v2.stl)
+- [Watch_Band_Sizer_5.25-8.75_v2.3mf](Watch_Band_Sizer_5.25-8.75_v2.3mf)
+
+The taller oval model adds 5¼-in and 5½-in marks. The new grooves are 1.2 mm deep on the curved front only and the flat back stays smooth. The one-piece model is 62.2 × 78.8 × 187.1 mm. The previews show the original variants. The V2 3MF uses a Prusa MK3.5 PETG profile; check your slicer settings and verify the printed scale before using it to size a bracelet.
+
+## Original files
 
 | File | Variant indicated by filename |
 | --- | --- |

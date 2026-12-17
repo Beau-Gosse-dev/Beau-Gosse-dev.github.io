@@ -60,11 +60,11 @@
     "slug": "watch-band-bracelet-sizer-cone",
     "title": "Bracelet sizing cones",
     "category": "Watch tools",
-    "edition": "5 STL variants",
-    "summary": "Tapered sizing tools for watch bands and bracelets, with arrows, oval, round, and original variants.",
+    "edition": "V2 · 5.25–8.75 in",
+    "summary": "The taller V2 oval sizer covers 5.25–8.75 inches. The original arrows, oval, round, and sizing cones are still available.",
     "bundle": "bracelet-sizer-cones.zip",
     "formats": "STL · 3MF",
-    "aiAssisted": false,
+    "aiAssisted": null,
     "printables": null,
     "images": [
       {
@@ -90,23 +90,27 @@
     ],
     "facts": [
       [
-        "Mesh files",
-        "5 STL variants"
+        "V2 range",
+        "5¼–8¾ in · ¼-in steps"
       ],
       [
-        "Project files",
-        "4 original 3MFs"
+        "V2 height",
+        "187 mm"
       ],
       [
-        "Preview source",
-        "Actual STL geometry"
+        "V2 grooves",
+        "1.2 mm deep, rounded front only"
       ],
       [
-        "Design",
-        "Made without AI"
+        "Original variants",
+        "5 STLs and 4 slicer projects"
       ]
     ],
     "sections": [
+      {
+        "title": "What changed in V2",
+        "text": "The taller oval model adds 5¼-in and 5½-in marks. The new grooves are 1.2 mm deep on the curved front only and the flat back stays smooth. The one-piece model is 62.2 × 78.8 × 187.1 mm."
+      },
       {
         "title": "Pick the variant that suits your bench",
         "text": "The collection includes the arrows, oval, and round inch variants, an inch sizing cone, and the original sizing cone. All nine original model files are preserved, including the additional oval 3MF copy."
@@ -116,8 +120,10 @@
         "text": "Open an STL or 3MF in your slicer and review orientation, scale, printer, and filament settings. Variant names come from the source filenames. Measurement accuracy and print settings have not been validated; check against a known measurement before using the cone for sizing."
       }
     ],
-    "status": "Original model collection. Preview images are mesh renders, not photographs of finished prints. Dimensions and sizing calibration have not been validated.",
+    "status": "The previews show the original variants. The V2 3MF uses a Prusa MK3.5 PETG profile; check your slicer settings and verify the printed scale before using it to size a bracelet.",
     "featuredFiles": [
+      "Watch_Band_Sizer_5.25-8.75_v2.stl",
+      "Watch_Band_Sizer_5.25-8.75_v2.3mf",
       "bracelet_cone_inches_arrows.stl",
       "bracelet_cone_inches_oval.stl",
       "bracelet_cone_inches_round.stl",
