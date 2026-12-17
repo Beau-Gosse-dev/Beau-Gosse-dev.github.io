@@ -112,6 +112,10 @@
         "text": "The taller oval model adds 5¼-in and 5½-in marks. The new grooves are 1.2 mm deep on the curved front only and the flat back stays smooth. The one-piece model is 62.2 × 78.8 × 187.1 mm."
       },
       {
+        "title": "Print a V2 mini test first",
+        "text": "Test the 5¼, 5½, and 5¾-inch marks before printing the full cone. This 40.1 mm test piece is cut from the corrected V2 model, with the same front grooves and a flat printing base. The mini 3MF contains geometry only; choose your own printer and filament settings."
+      },
+      {
         "title": "Pick the variant that suits your bench",
         "text": "The collection includes the arrows, oval, and round inch variants, an inch sizing cone, and the original sizing cone. All nine original model files are preserved, including the additional oval 3MF copy."
       },
@@ -124,6 +128,8 @@
     "featuredFiles": [
       "Watch_Band_Sizer_5.25-8.75_v2.stl",
       "Watch_Band_Sizer_5.25-8.75_v2.3mf",
+      "Watch_Sizer_Test_5.25-5.75_v2.stl",
+      "Watch_Sizer_Test_5.25-5.75_v2.3mf",
       "bracelet_cone_inches_arrows.stl",
       "bracelet_cone_inches_oval.stl",
       "bracelet_cone_inches_round.stl",
