@@ -2,6 +2,15 @@
 
 Cone models for sizing watch bands and bracelets. Original filenames are preserved.
 
+## V3 oval sizer (5.25–8.75 in)
+
+- [Download the V3 3MF](Watch_Band_Sizer_5.25-8.75_v3.3mf)
+- [See the full-size render](preview_v3.png)
+
+V3 covers 5¼–8¾ inches in ¼-inch increments. It has bigger, bolder recessed labels, matching inch marks and arrows, and beveled measurement grooves that wrap across the rounded front without crossing the flat back. “Chicago’s Fine Collectibles” is recessed near the base on the back.
+
+The one-piece model is approximately 62.2 × 78.8 × 187.1 mm. The 3MF contains geometry only. The full-size test was printed upright on a Prusa MK3.5 in PETG at 0.20 mm layer height, 15% infill, 240°C first layer / 230°C after, and an 85°C bed, with a 5 mm brim and no supports. Use settings appropriate to your printer and filament, print at 100% scale, and verify the finished sizer against a known circumference.
+
 ## V2 oval sizer (5.25–8.75 in)
 
 - [Watch_Band_Sizer_5.25-8.75_v2.stl](Watch_Band_Sizer_5.25-8.75_v2.stl)
