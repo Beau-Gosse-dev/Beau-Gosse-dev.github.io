@@ -1,0 +1,12 @@
+.tools/
+build/
+dist/
+*.jks
+*.p12
+*.keystore
+local.properties
+.gradle/
+.idea/
+app/build/
+*.dpapi
+*.pem

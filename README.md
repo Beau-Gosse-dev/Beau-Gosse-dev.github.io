@@ -8,6 +8,16 @@ You can access the live website here: [https://beau-gosse-dev.github.io/](https:
 
 ## Projects
 
+### AlarmGuard
+
+An Android app that turns selected notifications into a looping alarm. It includes an editable YoLink leak rule, a lock-screen test and local alarm history.
+
+[![AlarmGuard at night](projects/alarmguard/preview.svg)](https://beau-gosse-dev.github.io/projects/alarmguard/)
+
+- [Installation and overnight test](https://beau-gosse-dev.github.io/projects/alarmguard/)
+- [Download the Android APK](https://beau-gosse-dev.github.io/downloads/AlarmGuard.apk) · [SHA-256](downloads/AlarmGuard.sha256)
+- [Android source, build instructions and tests](apps/alarmguard/)
+
 ### Christmas Bingo
 
 A self-hosted party game where only the host knows which sayings and actions count. Everyone gets a shuffled card on their phone. When the host reveals a moment, matching squares open and the game checks for bingo.

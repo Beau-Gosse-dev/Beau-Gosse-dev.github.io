@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f8f7; color: #15373e; font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+header { color: white; background: #102f38; }
+nav, .hero, main { width: min(1100px, 89%); margin: auto; }
+nav { display: flex; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid #ffffff25; }
+a { color: #006c60; text-underline-offset: 4px; font-weight: 600; }
+header a, .tag { color: #86eed4; }
+nav a { font-size: .94rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #f69265; outline-offset: 5px; }
+.hero, main { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 4%; padding: 54px 0 66px; }
+.hero img { width: 100%; height: auto; display: block; }
+.tag { margin: 0; font-size: .8rem; letter-spacing: .14em; font-weight: 700; }
+h1 { font-size: clamp(2.7rem, 6.4vw, 5.3rem); line-height: 1.1; letter-spacing: -.055em; margin: .14em 0; }
+.intro { font-size: 1.22rem; color: #d6e9e9; max-width: 42ch; margin: 18px 0 24px; }
+.download { display: inline-flex; gap: 16px; align-items: center; text-decoration: none; background: #80efd1; color: #102f38; padding: 12px 21px; font-weight: 700; border-radius: 13px; margin-right: 20px; }
+.download:hover { background: #aff7e5; }
+.download span { font-size: 1.35em; line-height: 1; }
+.hash { display: inline-block; font-size: .9rem; padding: 13px 0; }
+main { align-items: start; grid-template-columns: 1.05fr 1fr; gap: 7%; }
+h2 { margin: 0 0 16px; font-size: 1.64rem; line-height: 1.23; letter-spacing: -.03em; }
+h3 { margin: 0 0 3px; font-size: 1.13rem; }
+ol { padding: 0; list-style: none; counter-reset: step; }
+li { position: relative; margin-top: 24px; padding-left: 49px; counter-increment: step; }
+li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 33px; text-align: center; line-height: 33px; background: #d1eee7; color: #00665b; border-radius: 50%; font-weight: 700; }
+aside { border-radius: 20px; background: #e2f2ee; padding: clamp(22px,3vw,36px); }
+hr { border: 0; border-top: 1px solid #b7d6cf; margin: 26px 0; }
+@media(max-width: 800px) {
+  .hero, main { grid-template-columns: 100%; padding: 34px 0; gap: 22px; }
+  .hero img { max-width: 490px; margin: auto; }
+  .intro { font-size: 1.1rem; }
+  nav a { font-size: .87rem; }
+  .download { margin-right: 10px; }
+}

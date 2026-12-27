@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlarmGuard for Android · Beau’s Personal Projects</title>
+  <meta name="theme-color" content="#102f38">
+  <meta name="description" content="Turn a YoLink leak notification into a looping alarm on Android. Download AlarmGuard, set up your rules and test the alarm with the screen locked.">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Project navigation">
+      <a href="../../">← All projects</a>
+      <a href="https://github.com/Beau-Gosse-dev/Beau-Gosse-dev.github.io/tree/main/apps/alarmguard">Source on GitHub ↗</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <p class="tag">ANDROID 8+ &nbsp; / &nbsp; VERSION 1.0</p>
+        <h1>AlarmGuard</h1>
+        <p class="intro">A leak alert is easy to sleep through. AlarmGuard watches for a YoLink notification and plays a repeating alarm until you dismiss it.</p>
+        <a class="download" href="../../downloads/AlarmGuard.apk" download="AlarmGuard.apk">Download APK <span aria-hidden="true">↓</span></a>
+        <a class="hash" href="../../downloads/AlarmGuard.sha256">SHA-256 checksum</a>
+      </div>
+      <img src="preview.svg" alt="Illustration of a YoLink alert on a phone at 4 a.m." width="720" height="408">
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Set up your phone</h2>
+      <ol>
+        <li><h3>Install the APK</h3>Open the download on Android. If prompted, allow your browser or file manager to install this app. Turn that permission off again afterward.</li>
+        <li><h3>Enable YoLink push alerts</h3>In YoLink, check <strong>Send App Notification</strong> in each sensor’s Alarm Strategy. Keep email and texts as backups. The default rule listens to the YoLink app only.</li>
+        <li><h3>Connect AlarmGuard</h3>Open <strong>Overnight setup</strong>. Enable notification access, alarm notifications and full-screen alerts. If Android restricts notification access, review <a href="https://support.google.com/android/answer/12623953?hl=en">Google’s guidance</a> before proceeding.</li>
+        <li><h3>Check both quiet modes</h3>Allow alarms in Bedtime and Do Not Disturb. Allow AlarmGuard for on-screen controls, then check the phone’s <strong>alarm volume</strong>.</li>
+      </ol>
+    </section>
+    <aside>
+      <h2>Try it before bedtime</h2>
+      <p>Turn on your usual overnight settings. Tap <strong>Test alarm in 10 seconds</strong> and lock the phone. Dismiss the test or let it stop after one minute.</p>
+      <p>Next, test your sensor using its instructions. Check for linked valves or sirens first. If a push arrives without an alarm, compare <strong>Last notification</strong> with your rule. Test again after the sensor dries.</p>
+      <p>AlarmGuard needs the original notification to arrive. A hub or network outage, delayed push or muted alarm can prevent a warning. Keep an independent alert in place.</p>
+      <hr>
+      <h2>What stays on the phone?</h2>
+      <p>Android grants broad notification access. AlarmGuard checks the sending app before reading text. It keeps one preview in memory and the last 20 alarm times and app names locally. It has no internet permission.</p>
+      <a href="https://github.com/Beau-Gosse-dev/Beau-Gosse-dev.github.io/tree/main/apps/alarmguard#rules-and-privacy">Rules, privacy and build instructions ↗</a>
+    </aside>
+  </main>
+</body>
+</html>
