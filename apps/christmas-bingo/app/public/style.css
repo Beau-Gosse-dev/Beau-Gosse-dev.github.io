@@ -326,3 +326,35 @@ textarea{min-height:130px;height:28vh;resize:vertical;margin-top:7px}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* A continued round keeps the same cards and the order of first bingos. */
+.standings{margin:14px 0;padding:14px 19px;background:#fff6df;border:1px solid #eedbb4;border-radius:15px;text-align:left;color:var(--pine)}
+.standings h3{display:flex;gap:8px;align-items:center;margin:0;font-size:20px;letter-spacing:-.025em}
+.standings h3 svg{color:#ae6d1b}
+.standing{display:flex;align-items:baseline;gap:10px;margin-top:8px;font-size:15px;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.standing b{min-width:44px;font-size:13px;text-align:center;background:#ffda85;border-radius:8px;color:#653e10;padding:4px 7px}
+.standing:nth-child(3) b{background:#dfe6ea;color:#334851}
+.standing:nth-child(4) b{background:#f1c6ab;color:#613721}
+.keepPlaying{margin-top:14px}
+@media(min-width:761px){
+  .host .standings{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px}
+  .host .standing{margin:0}
+}
+@media(max-width:550px){
+  .standings{padding:11px 13px}
+  .standings h3{font-size:18px}
+  .standing{font-size:14px;margin-top:6px}
+}
+
+/* Place announcements float above play so the card never shifts. */
+.playerCard .standings{margin:17px 0 0}
+.playerCard .standings h3{flex-wrap:wrap}
+.standings h3 small{margin-left:auto;color:#69512a;font:650 13px/1.3 DM,sans-serif;letter-spacing:0}
+.placeBanner{display:flex;position:fixed;z-index:9;top:calc(13px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(440px,94vw);max-height:40vh;overflow:auto;align-items:center;gap:13px;padding:14px 12px 14px 21px;border:2px solid var(--gold);border-radius:19px;box-shadow:0 8px 32px #031b1652;color:var(--gold);background:#103f35}
+.placeBanner>div{flex:1;min-width:0;text-align:center}
+.placeBanner .square{color:#fff9e7;background:#ffffff17;flex:none}
+.placeBanner .square:hover{background:#ffffff30}
+.placeNotice b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.placeNotice strong{display:block;font:780 28px/1.15 Fraunces,Georgia,serif;letter-spacing:-.025em;color:#fff9e7;overflow-wrap:anywhere}
+.placeNotice+.placeNotice{margin-top:8px}
+@media(max-width:370px){.standings h3 small{font-size:11px}.placeNotice strong{font-size:23px}}

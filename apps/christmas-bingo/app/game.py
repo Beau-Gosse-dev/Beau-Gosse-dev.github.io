@@ -93,25 +93,51 @@ def find_player(g, pid):
     return next((p for p in g["players"] if p["id"] == pid), None)
 
 
+def standings(g):
+    """Rank first bingos by reveal order. Replaying it also handles undo and restarts."""
+    order = {item: turn for turn, item in enumerate(g["called"], 1)}
+    order[None] = 0
+    by_turn = {}
+    for player in g["players"]:
+        card = player["card"]
+        if not card:
+            continue
+        turn = min((max(order[card[i]] for i in line)
+                    for line in lines(g["size"])
+                    if all(card[i] in order for i in line)), default=None)
+        if turn is not None:
+            by_turn.setdefault(turn, []).append(player["name"])
+    return [by_turn[turn] for turn in sorted(by_turn)]
+
+
+def check_finish(g):
+    places = standings(g)
+    complete = (len(places) >= g.get("place_limit", 1) or
+                (places and sum(map(len, places)) == len(g["players"])))
+    g["phase"] = "finished" if complete else "live"
+
+
 def view(g, host, player_token):
     n = g["size"]
     called = g["called"]
+    places = standings(g)
+    ranks = {name: rank for rank, names in enumerate(places, 1) for name in names}
     result = dict(number=g["number"], phase=g["phase"], size=n, count=len(g["players"]),
-                  rev=g["rev"], winners=[], me=None)
+                  rev=g["rev"], winners=places[0] if places else [], me=None,
+                  places=places, placeLimit=g.get("place_limit", 1))
     if host:
         result.update(items=g["items"], called=called, players=[], phones=len(g["phones"]))
     for p in g["players"]:
         away, winning = score(p["card"], called, n)
-        if winning:
-            result["winners"].append(p["name"])
+        place = ranks.get(p["name"])
         hits = [k for k in called if k in p["card"]]
         if host:
-            result["players"].append(dict(id=p["id"], name=p["name"], away=away, hits=len(hits)))
+            result["players"].append(dict(id=p["id"], name=p["name"], away=away, hits=len(hits), place=place))
         elif p["token"] == player_token:
             # A face-down square is always just false. No secret IDs, list, or shuffle seed.
             card = [None if k is None else g["items"][k] if k in called else False
                     for k in p["card"]]
-            result["me"] = dict(name=p["name"], card=card, away=away, lines=winning,
+            result["me"] = dict(name=p["name"], card=card, away=away, lines=winning, place=place,
                                 opened=[p["card"].index(k) for k in hits])
     return result
 
@@ -241,20 +267,31 @@ class Game:
             required(type(k) is int and 0 <= k < len(g["items"]))
             required(k not in g["called"], "Already revealed.")
             g["called"].append(k)
-            if any(score(p["card"], g["called"], g["size"])[1] for p in g["players"]):
-                g["phase"] = "finished"
+            check_finish(g)
+        elif action == "continue":
+            required(phase == "finished" and g.get("place_limit", 1) == 1,
+                     "This round is already playing for places.")
+            required(sum(map(len, standings(g))) < len(g["players"]), "Everyone already has bingo.")
+            g["place_limit"] = 3
+            check_finish(g)
         elif action == "undo":
             k = data.get("index")
             required(type(k) is int and k in g["called"], "This item hasn't been revealed.")
             required(phase != "finished" or g["called"][-1] == k, "Undo the winning reveal first.")
             g["called"].remove(k)
-            g["phase"] = "live"
+            check_finish(g)
         elif action == "remove":
             required(phase != "finished", "Start a new round first.")
             p = find_player(g, data.get("id"))
             required(p, "This player has already left.")
+            if phase == "live":
+                required(not score(p["card"], g["called"], g["size"])[1],
+                         "A player who has placed stays on the scoreboard.")
             g["players"].remove(p)
+            if phase == "live":
+                check_finish(g)
         elif action == "reset":
+            g.pop("place_limit", None)
             g.update(number=g["number"]+1, phase="lobby", called=[])
             if data.get("clear") is True:
                 g["players"] = []

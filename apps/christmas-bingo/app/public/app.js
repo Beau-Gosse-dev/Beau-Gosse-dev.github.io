@@ -42,6 +42,50 @@ function winners(g) {
   const names = g.winners.map(esc);
   return names.length < 2 ? names.join("") : names.slice(0,-1).join(", ") + " &amp; " + names.at(-1);
 }
+const ordinal = n => ["", "1st", "2nd", "3rd"][n];
+function scoreboard(g, onCard=false) {
+  const groups=g.places||[];
+  if (onCard ? !groups.length : g.placeLimit!==3) return "";
+  const done=g.phase==="finished";
+  const progress=done?"Final standings":"Playing for "+ordinal(groups.length+1)+" place";
+  const heading=onCard ? (done?"Final standings":"Winners") : progress;
+  const next=onCard && !done ? `<small>${progress}</small>` : "";
+  const rows=groups.map((names,i)=>`<div class="standing"><b>${ordinal(i+1)}</b><span>${names.map(esc).join(" &amp; ")}</span></div>`).join("");
+  return `<section class="standings" aria-label="Round standings"><h3>${icon("star",16)}${heading}${next}</h3>${rows}</section>`;
+}
+let placementTimer;
+const banner = document.createElement("aside");
+banner.className="placeBanner";
+banner.hidden=true;
+banner.setAttribute("aria-label","New bingo");
+document.body.appendChild(banner);
+function dismissPlacement() {
+  clearTimeout(placementTimer);
+  banner.hidden=true;
+  banner.replaceChildren();
+}
+function showPlacement(old,g) {
+  const groups=g.places||[], previous=old?.places||[];
+  if (!old || old.number!==g.number || (!isHost && !g.me) || inviteMode ||
+      previous.some((names,i)=>JSON.stringify(names)!==JSON.stringify(groups[i]))) {
+    dismissPlacement();
+    return;
+  }
+  if (groups.length<=previous.length) return;
+  const announcements=groups.slice(previous.length).map((names,i)=>{
+    const place=ordinal(i+previous.length+1)+" place";
+    return {place,names:names.join(" & ")};
+  });
+  $("#say").textContent=announcements.map(a=>a.place+"! "+a.names).join(". ");
+  if (!isHost && dialog.open) closeModal();
+  if (isHost && g.phase==="finished") window.scrollTo(0,0);
+  const rows=announcements.map(a=>`<div class="placeNotice"><b>${a.place}!</b><strong>${esc(a.names)}</strong></div>`).join("");
+  banner.innerHTML=`${icon("star",27)}<div>${rows}</div>${ic("dismissPlacement","x","Dismiss announcement")}`;
+  banner.hidden=false;
+  clearTimeout(placementTimer);
+  placementTimer=setTimeout(dismissPlacement,7000);
+  celebrate();
+}
 function toast(text) {
   const box = $("#toast");
   box.textContent = text;
@@ -123,12 +167,13 @@ async function change(action, data={}, message="") {
   busy=true;
   const c = new AbortController(), timeout=setTimeout(()=>c.abort(),9000);
   try {
+    const before=state?.places?.length||0;
     const result=await request(action,{rev:state?.rev,...data},c.signal);
     online(true);
     closeModal();
     if (["start","reset","save"].includes(action)) { filter="all"; query=""; panel="list"; }
     update(result);
-    if (message && result.phase!=="finished") toast(message);
+    if (message && result.phase!=="finished" && before===(result.places?.length||0)) toast(message);
     if (["join","start","reset"].includes(action)) window.scrollTo(0,0);
   } catch(e) {
     if (e.status===403) noAccess(e.message);
@@ -152,10 +197,7 @@ function update(g) {
     if (!g.me || old?.number!==g.number || g.phase!==old?.phase || (dialog.classList.contains("detail") && !g.me.card.includes($(".fullItem")?.textContent))) closeModal();
     renderPlayer(old);
   }
-  if (old && old.phase!=="finished" && g.phase==="finished") {
-    $("#say").textContent="Bingo! "+g.winners.join(", ");
-    if (!inviteMode) {window.scrollTo(0,0); celebrate();}
-  }
+  showPlacement(old,g);
 }
 function celebrate() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -184,7 +226,7 @@ function renderHost() {
   const focus=active?.id==="search", pos=active?.selectionStart;
   const scroll=window.scrollY;
   const invite=btn("invite",icon("qr",19)+"Invite","outline mobile");
-  const status = done?`<div class="winner"><span>${icon("star",21)} Bingo!</span> ${winners(g)}</div>`:
+  const status = done && g.placeLimit!==3?`<div class="winner"><span>${icon("star",21)} Bingo!</span> ${winners(g)}</div>`:
     `<div class="roundLabel"><h2>Round ${g.number}</h2>${phaseBadge(g)}<span class="details">${g.size} × ${g.size} cards <span>·</span> ${players(g.count)}</span></div>`;
   const sidebar=`<aside>
     ${!done ? `<section class="paper invite"><div class="strip"></div>
@@ -196,7 +238,7 @@ function renderHost() {
     </section>`:""}
     <section class="paper roster"><div class="row"><h2>Players <span class="num">${g.count}</span></h2>${icon("users",22)}</div>
     ${g.count ? g.players.map(p=>`<button type="button" class="person" data-action="person" data-id="${p.id}"><span class="initial">${esc(Array.from(p.name)[0].toUpperCase())}</span>
-      <span>${esc(p.name)}</span><small>${lobby?"Ready":p.away?p.away+" away":"Bingo!"}</small>${icon("more")}</button>`).join(""):`<p>Names will appear here as people join.</p>`}
+      <span>${esc(p.name)}</span><small>${lobby?"Ready":p.place?ordinal(p.place)+" place":p.away+" away"}</small>${icon("more")}</button>`).join(""):`<p>Names will appear here as people join.</p>`}
     </section>
     ${!lobby&&!done?btn("reset",icon("redo",16)+"New round","link reset"):""}
     </aside>`;
@@ -207,6 +249,8 @@ function renderHost() {
     <section class="bar paper ${done?"over":""}">${status}
       <div class="barButtons">${done?btn("undo",icon("undo",17)+"Undo win","outline",`data-index="${last}"`):invite}${control}</div>
     </section>
+    ${scoreboard(g)}
+    ${done && g.placeLimit===1 && g.winners.length<g.count ? btn("continue",icon("play",17)+"Keep playing for "+(g.count-g.winners.length===1?"2nd":"2nd and 3rd")+" place","green wide keepPlaying"):""}
     <nav class="mobile">${btn("list","Secret list",panel==="list"?"chosen":"")}${btn("people",`Players (${g.count})`,panel==="people"?"chosen":"")}</nav>
     <div class="layout ${panel}">
     <section class="paper sheet">
@@ -260,6 +304,7 @@ function countDraft() {
     `Each card gets ${sizes[size]} items${size===4?".":" and a free center."}`;
 }
 function showInvite() {
+  dismissPlacement();
   const g=state;
   if (!g.url) return notice("Connect your computer to the home network, then restart Bingo.");
   inviteMode=true;
@@ -287,7 +332,7 @@ function person(id) {
   if (!p) return;
   modal(esc(p.name),`<p>${state.phase==="lobby"?"Ready for the next deal.":p.hits+(p.hits===1?" match":" matches")+" on this card."}</p>
     ${btn("restore","Restore on another device","green wide",`data-id="${id}"`)}
-    ${state.phase!=="finished"?btn("remove","Remove player","link danger wide",`data-id="${id}"`):""}`);
+    ${state.phase!=="finished" && !p.place?btn("remove","Remove player","link danger wide",`data-id="${id}"`):""}`);
 }
 function renderPlayer(old) {
   const g=state, me=g.me, lobby=g.phase==="lobby", done=g.phase==="finished";
@@ -296,7 +341,7 @@ function renderPlayer(old) {
     root.innerHTML=`<section class="standalone"><div class="ticket">
       <div class="intro"><div class="label">${icon("snow",20)} Round ${g.number} ${icon("snow",20)}</div>
         <h1>Christmas<br>Bingo<img class="holly" src="/holly.svg" alt=""></h1>${scene}</div>
-      <div class="inside">${done?`<h2>Bingo!</h2><p>${winners(g)} won this round. Stay here to join the next one.</p>`:
+      <div class="inside">${done?`<h2>Bingo!</h2>${g.placeLimit===3?scoreboard(g):`<p>${winners(g)} won this round.</p>`}<p>Stay here to join the next one.</p>`:
       `<form id="joinForm">
         <label for="name">Your name</label>
         <input id="name" name="name" maxlength="28" autocomplete="nickname" required placeholder="Enter your name" />
@@ -308,7 +353,6 @@ function renderPlayer(old) {
   }
   const n=g.size, previous=old?.me, first=me.opened.at(-1);
   const newMatches=me.opened.filter(i=>!previous?.opened.includes(i));
-  const won=me.lines.length>0;
   const grid=me.card.map((value,i)=>{
     const win=me.lines.some(line=>line.includes(i));
     const where=`Row ${Math.floor(i/n)+1}, column ${(i%n)+1}`;
@@ -323,26 +367,25 @@ function renderPlayer(old) {
       <p>Your card will appear here when the host starts the round.</p>
       <div class="pulse"><i></i> ${players(g.count)} joined</div></div>`;
   } else {
-    const names=winners(g);
     card=`<div class="nameRow"><h2>${esc(me.name)}’s card</h2>${phaseBadge(g)}</div>
-    ${done?`<div class="result"><h3>${won?"Bingo! You won!":"Bingo!"}</h3><p>${g.winners.length===1?(won?"You completed a line.":names+" won this round."):"Shared win for "+names+"."}</p></div>`:""}
     <div class="board n${n}" style="--n:${n}">
       ${n===5?'<div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>':""}
       <div class="grid">${grid}</div>
     </div>
-    ${done?"":`<div class="progress"><div>${icon("check",16)} ${me.opened.length} of ${sizes[n]} revealed</div><b>${me.away===1?"One away!":me.away+" away"}</b></div>`}
+    ${done && !me.place?"":`<div class="progress"><div>${icon("check",16)} ${me.opened.length} of ${sizes[n]} revealed</div><b>${me.place?"Bingo! "+ordinal(me.place)+" place":me.away===1?"One away!":me.away+" away"}</b></div>`}
     ${first!==undefined?`<div class="latest"><div class="label">${icon("gift",17)} Latest on your card</div><p>${esc(me.card[first])}</p></div><p class="footnote">Tap any revealed square to read it.</p>`:
-    `<p class="auto">Your squares open automatically as the host reveals them.</p>`}`;
+    `<p class="auto">Your squares open automatically as the host reveals them.</p>`}
+    ${scoreboard(g,true)}`;
   }
   root.innerHTML=header(false)+`<div class="bound content"><div class="paper playerCard">${card}</div>
       ${btn("help",icon("help",17)+"How to play","link how")}</div>`;
-  if (old && newMatches.length) $("#say").textContent="Revealed: "+me.card[first];
+  if (old && newMatches.length && old.places?.length===g.places?.length) $("#say").textContent="Revealed: "+me.card[first];
 }
 function help() {
   const n=state?.size||5;
   modal("How to play",`<section class="rules"><h3>Join on your phone</h3><p>Scan the player code on the host’s Wi-Fi and enter your name. Return to the same link in the same browser to pick up your card.</p>
     <h3>Watch the squares open</h3><p>When a secret phrase is said or an action happens, the host reveals it. Only cards with that item light up. You don’t have to mark anything.</p>
-    <h3>Get ${n} in a line</h3><p>Complete a row, column or diagonal to win.${n%2?" The center is free.":""} Bingo is automatic. If several cards win on one reveal, they share the win.</p>
+    <h3>Get ${n} in a line</h3><p>Complete a row, column or diagonal to win.${n%2?" The center is free.":""} Bingo is automatic. Players who get bingo on the same reveal share a place. Only your first bingo counts.${state?.placeLimit===3?" Play continues until third place or until everyone has bingo.":" The host can continue for second and third place."}</p>
     ${isHost?`<h3>While hosting</h3><p>Show the invitation to players. Keep the host code private. You can undo a reveal, restore a lost card from Players or start a new round with the same list.</p>`:""}</section>
     ${btn("close","Got it","green wide")}`);
 }
@@ -377,6 +420,7 @@ document.addEventListener("click",ev=>{
   const {action,id,index}=b.dataset;
   const i=Number(index);
   switch(action){
+    case "dismissPlacement": dismissPlacement();break;
     case "close": closeModal();break;
     case "help":help();break;
     case "list":case "people": panel=action; renderHost();break;
@@ -390,6 +434,7 @@ document.addEventListener("click",ev=>{
     case "save":
       if (draftKey!==JSON.stringify([state.size,state.items])) return notice("The list changed on another device. Copy your edits before reopening the list.");
       change("save",draft(),"List saved");break;
+    case "continue":change("continue",{},"Round resumed");break;
     case "start":
       if (state.items.length<sizes[state.size]) {editor(); notice("Add more items or choose a smaller card to begin.");break;}
       if (!state.count) {showInvite();break;}

@@ -50,7 +50,13 @@ The game has been tested on macOS. The manual Windows and Linux commands are pro
 | 4 × 4 | 16 | No |
 | 5 × 5 | 24 | Yes |
 
-With exactly the minimum, everyone gets the same items in different positions. Add extra items to vary which ones appear on each card. The first complete row, column or diagonal wins. Several players can share a win on the same reveal.
+With exactly the minimum, everyone gets the same items in different positions. Add extra items to vary which ones appear on each card. The first complete row, column or diagonal wins.
+
+### Playing for second and third place
+
+Once someone gets bingo, the host can select **Keep playing** to continue with the same cards and marks. Each player can place once. Players who finish on the same reveal share a place, so if two people tie for second, third is still up for grabs. Play ends at third place or when everyone has bingo.
+
+A banner announces each new place on the host screen and player phones. Players can scroll below their cards to see the standings, even after refreshing. **Undo** recalculates the standings from the remaining reveals.
 
 **New round** clears the marks. You can keep the players signed in and change the list before dealing again.
 
