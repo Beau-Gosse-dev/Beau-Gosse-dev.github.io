@@ -8,6 +8,16 @@ You can access the live website here: [https://beau-gosse-dev.github.io/](https:
 
 ## Projects
 
+### Christmas Bingo
+
+A self-hosted party game where only the host knows which sayings and actions count. Everyone gets a shuffled card on their phone. When the host reveals a moment, matching squares open and the game checks for bingo.
+
+[![The Christmas Bingo host view and a player's phone](projects/christmas-bingo/preview.png)](https://beau-gosse-dev.github.io/projects/christmas-bingo/)
+
+- [Preview and setup](https://beau-gosse-dev.github.io/projects/christmas-bingo/)
+- [Download Christmas Bingo](https://beau-gosse-dev.github.io/downloads/christmas-bingo.zip)
+- [Python server, web app and hosting guide](apps/christmas-bingo/)
+
 ### Tim's Right of Way
 
 A single-player family cycling game with dialogue and continuous traffic on one screen. Persuade Tim to ride with traffic while steering the family, ringing the bell, and flashing the bike light to dodge oncoming cars. Works with keyboard and phone controls, with no backend or external dependencies.

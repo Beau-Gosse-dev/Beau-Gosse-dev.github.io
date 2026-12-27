@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Bingo · Beau’s Personal Projects</title>
+  <meta name="description" content="Host Christmas Bingo on your home Wi-Fi. Keep the list a secret, then reveal matching squares on everyone’s phones as the party unfolds.">
+  <meta name="theme-color" content="#103f35">
+  <meta property="og:title" content="Christmas Bingo">
+  <meta property="og:description" content="A self-hosted holiday game with secret squares and live reveals on your phones.">
+  <meta property="og:image" content="https://beau-gosse-dev.github.io/projects/christmas-bingo/preview.png">
+  <link rel="icon" href="../../apps/christmas-bingo/app/public/holly.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../"><span aria-hidden="true">←</span> All projects</a>
+      <a href="https://github.com/Beau-Gosse-dev/Beau-Gosse-dev.github.io/tree/main/apps/christmas-bingo">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="feature">
+      <section>
+        <h1>Christmas<br>Bingo<img src="../../apps/christmas-bingo/app/public/holly.svg" alt=""></h1>
+        <p>My family plays bingo with things we say and do every Christmas. The trouble is, once you know a phrase is on your card, it’s hard to resist saying it.</p>
+        <p>So I hid the squares. Only the host knows the list. When a moment happens, one tap reveals it on everyone’s matching cards.</p>
+        <a class="download" href="../../downloads/christmas-bingo.zip" download>Download the game
+          <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+        <small>ZIP · Run locally with Python 3.9 or newer</small>
+      </section>
+      <figure>
+        <a href="preview.png" aria-label="View the full-size screenshot"><img width="1914" height="1287" src="preview.png" alt="A host revealing holiday moments beside Sam’s 5 by 5 bingo card. Eight squares are open and the center is free."></a>
+        <figcaption>Host and player views from a sample round. <a href="preview.png">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </div>
+  </header>
+  <main>
+    <h2>Host a round</h2>
+    <ol>
+      <li>
+        <h3>Start the game</h3>
+        <p>Unzip the download. On a Mac, open <strong>Start Christmas Bingo.command</strong>. Keep the computer awake and the Terminal window open.</p>
+        <a href="https://github.com/Beau-Gosse-dev/Beau-Gosse-dev.github.io/tree/main/apps/christmas-bingo#setup">Terminal and other systems <span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h3>Make a secret list</h3>
+        <p>Choose <strong>Add items</strong> and enter one saying or action per line. Try the <a href="../../apps/christmas-bingo/sample-list.txt">sample list</a> for a 5 × 5 card with a free center. Add extra items for more variety.</p>
+      </li>
+      <li>
+        <h3>Invite everyone</h3>
+        <p>On the same home Wi-Fi, players scan the code under <strong>Show invitation</strong> and enter a name. Start the round and tap <strong>Reveal</strong> when something happens. The first full row, column or diagonal wins.</p>
+      </li>
+    </ol>
+    <footer><strong>Keep it local.</strong> The computer you host on saves the list and cards. Use a trusted home network, keep the host code private and share only the player invitation.</footer>
+  </main>
+</body>
+</html>

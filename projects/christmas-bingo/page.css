@@ -1,0 +1,54 @@
+@font-face{font-family:Fraunces;src:url("../../apps/christmas-bingo/app/public/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:DM;src:url("../../apps/christmas-bingo/app/public/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2e9;color:#103f35;font:17px/1.55 DM,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:780;line-height:1.08;letter-spacing:-.045em}
+a{color:inherit;text-underline-offset:.19em;font-weight:700}
+a:focus-visible{outline:3px solid #ec9f24;outline-offset:5px}
+header{background:#103f35 url("../../apps/christmas-bingo/app/public/snow.svg") repeat;background-size:445px;color:#fff9e7}
+nav,.feature,main{width:min(1200px,90%);margin:auto}
+nav,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{padding-top:28px;color:#ffe19c;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.feature{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:5%;padding:56px 0 68px}
+h1{font-size:clamp(56px,6.85vw,91px);line-height:.94;letter-spacing:-.065em;font-weight:850;text-shadow:0 3px 0 #10372e;margin-bottom:27px}
+h1 img{width:.8em;margin-left:.14em;transform:rotate(12deg)}
+section{position:relative;isolation:isolate}
+section::before{content:"";position:absolute;inset:34% -2% -2%;background:#103f35;filter:blur(14px);opacity:.9;z-index:-1}
+section p{margin:12px 0;max-width:43ch;color:#f9f4e7;text-shadow:0 0 4px #103f35,0 0 7px #103f35}
+.download{margin:16px 0 11px;display:inline-flex;gap:16px;align-items:center;background:#c3392f;color:white;border-radius:12px;padding:14px 23px;box-shadow:0 3px #86231c;text-decoration:none}
+.download:hover{background:#ad2c23}
+small{display:block;font-size:14px;color:#e0e9da}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 12px 36px #061b1752;outline:1px solid #fff9e74a;border:5px solid #fff9e7}
+figcaption{margin:14px 3px 0;font-size:14px;color:#e0e9da}
+figcaption a{color:#ffe19c;white-space:nowrap}
+main{padding:50px 0 45px}
+h2{font-size:clamp(34px,4vw,48px)}
+h3{font-size:25px}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:30px 0 38px;padding:0;list-style:none;counter-reset:step}
+li{counter-increment:step}
+li h3:before{display:inline-grid;place-content:center;vertical-align:3px;content:counter(step);width:30px;height:30px;border-radius:50%;background:#103f35;color:#ffdf94;font:800 16px DM,sans-serif;margin-right:10px}
+li p{margin:12px 0;color:#314d43}
+main a{color:#166047}
+footer{padding-top:22px;border-top:1px solid #c1d0c3;font-size:15px;color:#3c574e}
+@media(max-width:1000px){
+  .feature{grid-template-columns:40% minmax(0,1fr);gap:4%}
+  h3{font-size:21px}
+  ol{gap:3%}
+  body{font-size:16px}
+}
+@media(max-width:800px){
+  nav,.feature,main{max-width:570px}
+  .feature,ol{display:block}
+  .feature{padding:42px 0 36px}
+  h1{font-size:clamp(49px,15vw,78px);margin-bottom:19px}
+  figure{margin-top:31px}
+  figcaption{font-size:12px}
+  main{padding:35px 0}
+  li+li{margin-top:28px}
+  section p{max-width:100%}
+  nav{padding-top:20px;font-size:14px}
+  h3{font-size:24px}
+}
