@@ -35,6 +35,15 @@ A single-player family cycling game with dialogue and continuous traffic on one 
 - [Play Tim's Right of Way](https://beau-gosse-dev.github.io/projects/tims-right-of-way/)
 - [Editable source and controls](projects/tims-right-of-way/README.md)
 
+### Bunny Boing!
+
+Bounce through 12 sky levels with Bunny, a cat in a crown and a very noisy duck. Pop the smiling stars with unlimited shots. Pink lightning pegs split the ball into three, and a catch in the flying bucket earns a rainbow shot.
+
+- [Play Bunny Boing!](https://beau-gosse-dev.github.io/projects/bunny-boing/)
+- Tap or click to launch. Hold and drag to aim, then release to fire. On a keyboard, use the arrow keys and Space. Escape pauses and M toggles sound.
+- Open Pause and choose Levels to play any board. Each browser remembers the last level, best scores and medals. Clear a board in fewer shots to earn more medals.
+- [Game source](projects/bunny-boing/) includes the artwork, sound effects and [Lilita One font license](projects/bunny-boing/art/OFL.txt).
+
 ### 3D Models
 
 Printable watch tools and scale models, with previews, printing notes, and downloadable files.

@@ -1,0 +1,13 @@
+{
+  "name": "Bunny Boing!",
+  "short_name": "Bunny Boing!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#212cda",
+  "theme_color": "#3921ce",
+  "icons": [
+    { "src": "art/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

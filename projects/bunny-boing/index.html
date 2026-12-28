@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3921ce" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Bunny Boing!" />
+    <meta
+      name="description"
+      content="Pop the smiling stars with Bunny and friends! Bounce through 12 silly sky adventures with unlimited shots."
+    />
+    <title>Bunny Boing!</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="art/icon-192.png" />
+    <link rel="apple-touch-icon" href="art/icon-192.png" />
+    <link rel="preload" href="art/lilita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="speaker" viewBox="0 0 48 48">
+        <path fill="currentColor" d="M4 19q0-4 4-4h6L25 6q4-3 4 2v32q0 5-4 2l-11-9H8q-4 0-4-4Z" />
+        <g stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round">
+          <path style="display: var(--on, inline)" d="M35 17q6 7 0 14M40 10q12 14 0 28" />
+          <path style="display: var(--off, none)" d="m35 19 10 10m-10 0 10-10" />
+        </g>
+      </symbol>
+      <symbol id="pauseIcon" viewBox="0 0 48 48">
+        <rect x="8" y="6" width="12" height="36" rx="4" />
+        <rect x="28" y="6" width="12" height="36" rx="4" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 48 48"><path d="M8 8q0-7 7-4l28 16q5 4 0 8L15 44q-7 3-7-4Z" /></symbol>
+      <symbol id="grid" viewBox="0 0 48 48">
+        <rect x="3" y="3" width="19" height="19" rx="4" />
+        <rect x="26" y="3" width="19" height="19" rx="4" />
+        <rect x="3" y="26" width="19" height="19" rx="4" />
+        <rect x="26" y="26" width="19" height="19" rx="4" />
+      </symbol>
+      <symbol id="reload" viewBox="0 0 48 48">
+        <path
+          d="M7 20a18 18 0 1 1 3 16"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path d="M0 8Q0 5 3 7L20 22Q23 25 19 25H3Q0 25 0 22Z" />
+      </symbol>
+    </svg>
+    <main id="stage">
+      <canvas
+        id="scene"
+        tabindex="0"
+        aria-label="Tap a star to shoot. Or use left and right arrows to aim and space to fire. Escape pauses."
+      ></canvas>
+      <img class="logo" alt="Bunny Boing!" src="art/logo.webp" draggable="false" />
+      <div class="meter level">
+        <img src="art/star.webp" alt="Stars" />
+        <div><span id="level">Level 1</span><strong id="stars">0 / 8</strong></div>
+      </div>
+      <div class="meter score">
+        <img src="art/cup.svg" alt="" />
+        <div><span>Score</span><strong id="score">0</strong></div>
+      </div>
+      <div id="tools">
+        <button id="sound" class="circle" aria-label="Mute sound">
+          <svg viewBox="0 0 48 48"><use href="#speaker" /></svg>
+        </button>
+        <button id="pause" class="circle" aria-label="Pause game">
+          <svg viewBox="0 0 48 48"><use href="#pauseIcon" /></svg>
+        </button>
+      </div>
+      <div class="friend left">
+        <img src="art/cat.webp" alt="" />
+        <div id="hint">Tap a star!</div>
+      </div>
+      <div class="friend right"><img src="art/duck.webp" alt="" /></div>
+      <div id="notice" aria-live="polite"></div>
+    </main>
+    <dialog id="popup" aria-labelledby="heading">
+      <section>
+        <h1 id="heading"></h1>
+        <div id="result" hidden>
+          <div class="medals">
+            <img src="art/star.webp" alt="" /><img src="art/star.webp" alt="" /><img
+              src="art/star.webp"
+              alt=""
+            />
+          </div>
+          <div id="details"></div>
+          <div id="record"></div>
+        </div>
+        <div id="instructions" hidden>
+          <p><img src="art/star.webp" alt="" />Tap all the stars. Shoot as many times as you like!</p>
+          <p><img src="art/zap.webp" alt="" />Hit pink for three balls!</p>
+          <p><img src="art/bucket.webp" alt="" />Catch a ball to get a rainbow shot!</p>
+        </div>
+        <div id="levels" hidden></div>
+        <button id="go" class="action">
+          <svg><use href="#play" /></svg> <span>Play</span>
+        </button>
+        <div id="options">
+          <button id="map">
+            <svg><use href="#grid" /></svg>Levels
+          </button>
+          <button id="again">
+            <svg><use href="#reload" /></svg>Replay
+          </button>
+        </div>
+        <button id="back" hidden>Back</button>
+      </section>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
