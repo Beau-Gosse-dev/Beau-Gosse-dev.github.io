@@ -1,6 +1,6 @@
-# AlarmGuard 1.0
+# AlarmGuard 1.1
 
-A personal Android alarm for YoLink leak alerts. [Download the signed APK](https://beau-gosse-dev.github.io/downloads/AlarmGuard.apk). Android 8.0 or newer is required. The app targets Android 16.
+A personal Android alarm for YoLink leak alerts and the universal urgent notification phrase. [Download the signed APK](https://beau-gosse-dev.github.io/downloads/AlarmGuard.apk). Android 8.0 or newer is required. The app targets Android 16.
 
 [Project page](https://beau-gosse-dev.github.io/projects/alarmguard/) · [APK checksum](../../downloads/AlarmGuard.sha256)
 
@@ -22,9 +22,11 @@ A personal Android alarm for YoLink leak alerts. [Download the signed APK](https
 
 ## Rules and privacy
 
-The default rule targets com.yosmart.yolink. Triggers match any listed substring in the title or message. Exceptions match whole words or phrases and win. Case and punctuation are ignored. Identical updates to the same notification are filtered for 15 seconds. Group summaries are skipped. The default English phrases are starting points. Use **Add app rule** to opt in another app, for example Messages with a distinctive leak phrase. Any matching text from that app can ring, regardless of sender.
+**Universal urgent alerts:** Enabled by default in 1.1. Any notification containing the case-insensitive phrase `CHATGPT URGENT ALERT` rings, including grouped notifications. App-specific rules are retained, including YoLink. The universal switch can be turned off independently. Only matching lines are kept in memory for the preview, no unrelated app notification text is persisted or transmitted. Alert senders should include distinct incident details in the subject (e.g. event and time) so grouped notification updates are not mistaken for old alerts.
 
-The default two-tone alarm loops until dismissed. A system alarm sound can be selected. Android may prevent persistent playback or full-screen display. Volume, DND filters and original notifications are left alone. The app uses no internet, accessibility, account or SMS permission. The listener checks the sender package before reading content. A preview of the most recent monitored notification stays in process memory until cleared or replaced. App names and times for the last 20 alarms, rule settings and tone preferences stay on this phone. Cloud backup is disabled.
+The default rule targets com.yosmart.yolink. Triggers match any listed substring in the title or message. Exceptions match whole words or phrases and win. Case and punctuation are ignored. Identical updates to the same notification are filtered for 15 seconds. Group summaries are skipped for app-specific rules, but the universal urgent phrase is checked in summary lines and ordinary notifications. Recent duplicate universal alerts from a summary and its children are suppressed. The default English phrases are starting points. Use **Add app rule** to opt in another app, for example Messages with a distinctive leak phrase. Any matching text from that app can ring, regardless of sender.
+
+The default two-tone alarm loops until dismissed. A system alarm sound can be selected. Android may prevent persistent playback or full-screen display. Volume, DND filters and original notifications are left alone. The app uses no internet, accessibility, account or SMS permission. With universal alerts enabled, notification text is checked locally for the phrase regardless of source. For app-specific rules, the listener checks the sender package. A preview of the most recent matching universal or monitored-app notification stays in process memory until cleared or replaced. Unrelated content is not retained. App names and times for the last 20 alarms, rule settings and tone preferences stay on this phone. Cloud backup is disabled.
 
 ## Build and update
 

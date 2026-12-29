@@ -58,12 +58,12 @@ public final class MainActivity extends Ui {
     private boolean post(){return nm.areNotificationsEnabled() && nm.getNotificationChannel(Alarm.CHANNEL).getImportance()>=NotificationManager.IMPORTANCE_HIGH;}
     private int volume(){return audio.getStreamVolume(AudioManager.STREAM_ALARM);}
     private void update(){
-        boolean ready=Listener.connected && allowed() && post() && volume()>0 && !Rules.get(this).isEmpty() && !missingYoLink;
+        boolean ready=Listener.connected && allowed() && post() && volume()>0 && (prefs.getBoolean("universalUrgent",true) || !Rules.get(this).isEmpty()) && !missingYoLink;
         listener.setText(Listener.connected?"Connected":allowed()?"Waiting":"Enable");
         status.setText(Alarm.ringing?"Alarm active":ready?"Listening":"Setup needed");
         detail.setText(Alarm.ringing?"Open the alarm to dismiss it.":!allowed()?"Enable notification access to detect alerts.":
             !Listener.connected?"Waiting for Android to connect.":!post()?"Allow high-priority alarm notifications.":
-            volume()==0?"Alarm volume is muted.":Rules.get(this).isEmpty()?"Add an alarm rule.":
+            volume()==0?"Alarm volume is muted.":!prefs.getBoolean("universalUrgent",true)&&Rules.get(this).isEmpty()?"Add an alarm rule.":
             missingYoLink?"YoLink isn't installed in this profile. Install it and enable its push alerts.":
             !full()?"Full-screen alerts are off. Use the notification to dismiss.":"Check your overnight settings with a locked-screen test.");
         long seconds=Math.max(0,(deadline-SystemClock.elapsedRealtime()+999)/1000);
@@ -71,7 +71,7 @@ public final class MainActivity extends Ui {
         String text=Listener.preview;
         if(text.isEmpty()) preview.setText("No preview yet. Trigger a real alert with the source app in the background.");
         else {
-            boolean match=false;
+            boolean match=prefs.getBoolean("universalUrgent",true)&&Urgent.matches(text);
             for(Rules.Rule rule:Rules.get(this)) if(rule.pkg.equals(Listener.source)&&rule.matches(text)) match=true;
             String value=(match?"Matches current rules":"No match")+"  ·  "+Listener.source+"\n\n"+text;
             if(!value.contentEquals(preview.getText())) preview.setText(value);
@@ -107,6 +107,13 @@ public final class MainActivity extends Ui {
         line(setup,"Allow alarms in both modes. Enable YoLink push alerts and test the sensor with your screen locked.",14,MUTED,false,6);
         heading("Alarm rules");
         LinearLayout rules=card();
+        Switch universal=add(rules,new Switch(this),4);
+        universal.setText("Universal urgent alerts");universal.setTextColor(INK);
+        universal.setTextSize(16);universal.setChecked(prefs.getBoolean("universalUrgent",true));
+        universal.setOnCheckedChangeListener((v,on)->{prefs.edit().putBoolean("universalUrgent",on).apply();update();});
+        line(rules,Urgent.PHRASE,16,TEAL,true,4);
+        line(rules,"Ring for this phrase from any app, including grouped notifications. Matching stays on this phone.",14,MUTED,false,8);
+        divider(rules);
         List<Rules.Rule> all=Rules.get(this);
         for(int i=0;i<all.size();i++){
             int index=i;Rules.Rule r=all.get(i);
@@ -118,7 +125,7 @@ public final class MainActivity extends Ui {
         LinearLayout latest=card();
         row(latest,"Last notification","Clear",()->{Listener.preview="";Listener.source="";update();});
         preview=line(latest,"",14,MUTED,false,0);preview.setTextIsSelectable(true);
-        line(latest,"Only monitored apps appear here. Preview stays in memory.",13,MUTED,false,10);
+        line(latest,"Only matching universal alerts or monitored apps appear here. Preview stays in memory.",13,MUTED,false,10);
         heading("Sound & vibration");
         LinearLayout sound=card();
         row(sound,"Alarm tone",prefs.contains("tone")?"Custom":"Two-tone",this::tone);
@@ -130,7 +137,7 @@ public final class MainActivity extends Ui {
         LinearLayout history=card();
         line(history,prefs.getString("history","No alarms yet."),14,MUTED,false,0).setLineSpacing(dp(7),1);
         if(prefs.contains("history"))action(history,"Clear history",TEAL,SOFT,12,()->{prefs.edit().remove("history").apply();render();});
-        line(root,"AlarmGuard 1.0   •   On-device only",13,MUTED,false,24).setGravity(Gravity.CENTER);
+        line(root,"AlarmGuard 1.1   •   On-device only",13,MUTED,false,24).setGravity(Gravity.CENTER);
         update();
     }
     private void settings(Intent i){
@@ -139,7 +146,7 @@ public final class MainActivity extends Ui {
     }
     private void listenerHelp(){
         new AlertDialog.Builder(this).setTitle("Notification access")
-            .setMessage("Android grants broad access. AlarmGuard checks the sending app first and reads text only for your rules. It has no internet permission.\n\nChoose AlarmGuard and allow access. If Android restricts it, review App info → ⋮ → Allow restricted settings first.")
+            .setMessage("Android grants broad access. AlarmGuard checks notifications for the universal urgent phrase if enabled, and your existing app-specific rules. Unrelated notification contents are not retained. It has no internet permission.\n\nChoose AlarmGuard and allow access. If Android restricts it, review App info → ⋮ → Allow restricted settings first.")
             .setPositiveButton("Open settings",(d,w)->settings(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)))
             .setNegativeButton("Cancel",null).show();
     }

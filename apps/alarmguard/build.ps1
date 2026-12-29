@@ -9,8 +9,9 @@ $java="$javaHome\bin\java.exe"
 $src="app\src\main"
 $out="build\run-$(Get-Date -Format yyyyMMddHHmmssfff)"
 New-Item -Force -ItemType Directory "$out\gen","$out\classes","$out\dex","$out\tests","dist" | Out-Null
-Invoke-BuildTool "$javaHome\bin\javac.exe" -encoding UTF-8 -d "$out\tests" "$src\java\dev\alarmguard\Match.java" tests\MatchTests.java
+Invoke-BuildTool "$javaHome\bin\javac.exe" -encoding UTF-8 -d "$out\tests" "$src\java\dev\alarmguard\Match.java" "$src\java\dev\alarmguard\Urgent.java" tests\MatchTests.java tests\UrgentTests.java
 Invoke-BuildTool $java -cp "$out\tests" dev.alarmguard.MatchTests
+Invoke-BuildTool $java -cp "$out\tests" dev.alarmguard.UrgentTests
 Invoke-BuildTool "$tools\aapt2.exe" compile --dir "$src\res" -o "$out\res.zip"
 Invoke-BuildTool "$tools\aapt2.exe" link -o "$out\base.apk" -I $api --manifest "$src\AndroidManifest.xml" --java "$out\gen" "$out\res.zip"
 $sources = (Get-ChildItem "$src\java","$out\gen" -Filter *.java -Recurse).FullName
